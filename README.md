@@ -1,46 +1,40 @@
-## 3a.CREATION FOR ECHO CLIENT AND ECHO SERVER USING TCP SOCKETS
+# 3b.CREATION FOR CHAT USING TCP SOCKETS
+
 ## AIM
-To write a python program for creating Echo Client and Echo Server using TCP
-Sockets Links.
+To write a python program for creating Chat using TCP Sockets Links.
 ## ALGORITHM:
 1. Import the necessary modules in python
 2. Create a socket connection to using the socket module.
 3. Send message to the client and receive the message from the client using the Socket module in
- server .
+ server
 4. Send and receive the message using the send function in socket.
 ## PROGRAM
-SERVER PROGRAM:
+SERVER PROGARM:
 ```
 import socket
 s=socket.socket()
-s.bind(('localhost',8001))
+s.bind(('localhost',9999))
 s.listen(5)
 c,addr=s.accept()
 while True:
-    Client_msg=c.recv(1024).decode()
-    c.send(Client_msg.encode())
+    ClientMessage=c.recv(1024).decode()
+    print("Client> ", ClientMessage)
+    msg=input("Server> ")
+    c.send(msg.encode())
 ```
-
 CLIENT PROGRAM:
 ```
 import socket
 s=socket.socket()
-s.connect(('localhost',8001))
+s.connect(('localhost', 9999))
 while True:
-    msg=input('Client>')
+    msg=input("Client> ")
     s.send(msg.encode())
-    print('Server>',s.recv(1024).decode())
+    print("Server> ", s.recv(1024).decode())
 ```
 ## OUPUT
-<img width="942" height="980" alt="image" src="https://github.com/user-attachments/assets/00e1d72d-794b-4f05-8c11-0e6506da672d" />
-
-
-## RESULT
-Thus, the python program for creating Echo Client and Echo Server using TCP Sockets Links 
-was successfully created and executed.
-# OUPUT
-
+<img width="962" height="973" alt="image" src="https://github.com/user-attachments/assets/6a405a27-8f93-489f-a4fb-a1de7d0c4897" />
 
 ## RESULT
-Thus, the python program for creating Echo Client and Echo Server using TCP Sockets Links 
-was successfully created and executed.
+Thus, the python program for creating Chat using TCP Sockets Links was successfully 
+created and executed.
